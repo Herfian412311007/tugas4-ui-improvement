@@ -1,31 +1,30 @@
-<<<<<<< HEAD
-# Tugas 3: Penyimpanan Data Lokal
+# Tugas 4: UI Improvement
 
-## Identitas
+**Nama:** Herfian Nurandriansyah  
+**NIM:** 412311007  
+**Mata Kuliah:** Sistem Informasi
 
-- Nama: Herfian Nurandriansyah
-- NIM: 412311007
-- Prodi: Sistem Informasi
+## 📌 Deskripsi
 
-## Deskripsi
+Project Flutter dengan **SharedPreferences** untuk menyimpan data lokal.  
+Tugas ini fokus pada **perbaikan tampilan UI** agar lebih menarik dan user-friendly.
 
-Aplikasi Flutter sederhana untuk menyimpan nama user ke local storage menggunakan SharedPreferences.  
-Data tetap tersimpan meskipun aplikasi ditutup atau di-restart.
+### 🔹 Perbaikan yang dilakukan:
 
-## Langkah Implementasi
+- Menggunakan **Card** sebagai pembungkus komponen.
+- Menambahkan **padding** agar tampilan lebih rapi.
+- Menggunakan **icon** dan **warna** untuk meningkatkan visualisasi aplikasi.
 
-1. Tambahkan dependency `shared_preferences` di pubspec.yaml.
-2. Buat `main.dart` dengan TextField, tombol Simpan, dan fungsi `_saveName()` serta `_loadName()`.
-3. Jalankan aplikasi di HP dengan USB Debugging.
+## 📸 Screenshot
 
-## Hasil Tampilan
+Tampilan aplikasi setelah perbaikan UI:
 
-![Screenshot Penyimpanan Data](screenshot/penyimpanan-data.jpeg)
+![UI Improvement](screenshot/UI-improvement.jpeg)  
+![UI Improvement 1](screenshot/UI_improvement1.jpeg)
 
-## Kode Utama
+## 🚀 Cara Menjalankan
 
-Lihat file `lib/main.dart` untuk implementasi lengkap.
-=======
-# tugas3-penyimpanan-lokal
-Flutter project Tugas 3 - SharedPreferences
->>>>>>> 9a9335dbb21b7c90b3af4d2b035633900819fcce
+1. Clone repo ini:
+   ```bash
+   git clone https://github.com/Herfian412311007/tugas4-ui-improvement.git
+   ```

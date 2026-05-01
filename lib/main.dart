@@ -10,9 +10,10 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      title: 'Tugas 3 - Penyimpanan Data Lokal',
-      home: HomePage(),
+    return MaterialApp(
+      title: 'Tugas 4: UI Improvement',
+      theme: ThemeData(primarySwatch: Colors.teal),
+      home: const HomePage(),
     );
   }
 }
@@ -26,7 +27,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final TextEditingController _controller = TextEditingController();
-  String _savedName = "";
+  String _savedName = "Belum ada nama tersimpan";
 
   @override
   void initState() {
@@ -34,45 +35,64 @@ class _HomePageState extends State<HomePage> {
     _loadName();
   }
 
-  // Ambil data dari SharedPreferences
-  void _loadName() async {
+  Future<void> _loadName() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
-      _savedName = prefs.getString('username') ?? "";
+      _savedName = prefs.getString('nama') ?? "Belum ada nama tersimpan";
     });
   }
 
-  // Simpan data ke SharedPreferences
-  void _saveName() async {
+  Future<void> _saveName() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('username', _controller.text);
-    setState(() {
-      _savedName = _controller.text;
-    });
+    await prefs.setString('nama', _controller.text);
+    _loadName();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Tugas 3: SharedPreferences")),
+      appBar: AppBar(title: const Text("Tugas 4: UI Improvement")),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            TextField(
-              controller: _controller,
-              decoration: const InputDecoration(labelText: "Masukkan Nama"),
+        child: Card(
+          elevation: 4,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: _controller,
+                  decoration: const InputDecoration(
+                    labelText: "Masukkan Nama",
+                    prefixIcon: Icon(Icons.person),
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                ElevatedButton.icon(
+                  onPressed: _saveName,
+                  icon: const Icon(Icons.save),
+                  label: const Text("Simpan"),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.teal,
+                    foregroundColor: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  _savedName,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 10),
-            ElevatedButton(onPressed: _saveName, child: const Text("Simpan")),
-            const SizedBox(height: 20),
-            Text(
-              _savedName.isEmpty
-                  ? "Belum ada nama tersimpan"
-                  : "Nama tersimpan: $_savedName",
-              style: const TextStyle(fontSize: 18),
-            ),
-          ],
+          ),
         ),
       ),
     );
